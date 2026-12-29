@@ -31,6 +31,20 @@ final class PreferencesWindowControllerTests: XCTestCase {
         XCTAssertTrue(content.bounds.insetBy(dx: -1, dy: -1).contains(version.convert(version.bounds, to: content)))
     }
 
+    func test_showingResultsKeepsTheTopEdgeFixed() throws {
+        let (controller, _) = makeController()
+        let window = try XCTUnwrap(controller.window)
+        let before = window.frame
+
+        controller.showResults(below: controller.fromField)
+        XCTAssertGreaterThan(window.frame.height, before.height)
+        XCTAssertEqual(window.frame.maxY, before.maxY, accuracy: 1)
+
+        controller.hideResults()
+        XCTAssertEqual(window.frame.maxY, before.maxY, accuracy: 1)
+        XCTAssertEqual(window.frame.height, before.height, accuracy: 1)
+    }
+
     func test_loadsExistingConfigIntoControls() {
         var config = AppConfig()
         config.fromStation = linz

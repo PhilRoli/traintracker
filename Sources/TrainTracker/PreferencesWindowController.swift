@@ -165,10 +165,9 @@ final class PreferencesWindowController: NSWindowController {
         let width = Self.contentWidth + 40
         window.contentMinSize = NSSize(width: width, height: fitting)
         window.contentMaxSize = NSSize(width: width, height: .greatestFiniteMagnitude)
-        let oldHeight = window.frame.height
-        window.setContentSize(NSSize(width: width, height: height))
-        var frame = window.frame
-        frame.origin.y += oldHeight - frame.height
+        let top = window.frame.maxY
+        var frame = window.frameRect(forContentRect: NSRect(x: 0, y: 0, width: width, height: height))
+        frame.origin = NSPoint(x: window.frame.minX, y: top - frame.height)
         window.setFrame(frame, display: true)
     }
 
